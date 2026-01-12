@@ -1,0 +1,29 @@
+kind: Deployment
+apiVersion: apps/v1
+metadata:
+  name: frontend-deployment
+  namespace: chat-app
+spec: 
+  replicas: 1
+  selector:
+    matchLabels:
+      app: frontend
+  template:
+    metadata:
+      name: fontend-pod
+      labels:
+        app: frontend
+    spec:
+      containers:
+        - name: frontend-cont
+          image: adityapurkar/chat-app-frontend:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+           - containerPort: 80
+          env:
+            - name: NODE_ENV
+              value: production
+
+                       
+
+      
